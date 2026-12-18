@@ -103,3 +103,68 @@ Regras de preenchimento: manter uma entrada por verificação; não usar "Conclu
 - Evidência e localização: saídas da sessão, não persistidas no repositório: MD5/`diff`, `skills_list`, `skill_view` e as consultas às fontes. Nenhum artefato de evidência foi criado.
 - Pendência/próximo passo: validação funcional em ambiente real, se autorizado, e teste ponta a ponta; registrar evidências duráveis e sanitizadas; decidir o versionamento deste arquivo.
 - Observação de numeração: o identificador solicitado é V-011; há lacuna entre V-003 e V-011 neste arquivo. Mantido por instrução explícita.
+
+---
+
+### V-012 — Evidência 1: análise estática de SQL Injection
+
+- Status: Concluída para documentação e leitura estática. A análise não foi executada; validação funcional e exploração permanecem Não realizadas.
+- Data: 2026-12-18.
+- Verificação/item: criação e verificação da evidência `docs/evidencias/01-analise-estatica-sql-injection.md`, resumindo a resposta com a Skill `vulnerability-analysis` sobre `app-vulneravel-backup.py`.
+- Arquivos envolvidos: `docs/evidencias/01-analise-estatica-sql-injection.md` (criado), `app-vulneravel-backup.py`, `app.py`, `skills/vulnerability-analysis/SKILL.md` e `.hermes/skills/vulnerability-analysis/SKILL.md`.
+- Procedimento executado: confirmação de disponibilidade da Skill por `skill_view`; leitura explícita do `SKILL.md` (112 linhas, 4.048 bytes); comparação de MD5 das duas cópias (`10908a97982239827f0c6f89296c59f4`, idênticas); leitura estática de `app-vulneravel-backup.py` e `app.py`; identificação da consulta f-string e de `cursor.execute(query)`; identificação da correção com placeholders e `cursor.execute(query, (usuario, senha))` em `app.py`; redação do registro. Não foi executado o backup nem `app.py`; não houve payload, varredura ou exploração.
+- Resultado: a Skill estava disponível e foi lida explicitamente; a análise foi estática. A falha está em `realizar_login()`: interpolação f-string de `usuario` e `senha` na consulta SQL e `cursor.execute(query)` sem parâmetros. Classificação: CWE-89 — SQL Injection. O registro inclui impacto potencial de confidencialidade, integridade e disponibilidade com ressalvas, exemplo conceitual `' OR '1'='1' --` não executado, recomendação de consulta parametrizada, comparação com `app.py` corrigido e a questão separada de senha em texto claro. Diferencia identificação estática (confirmada), validação por execução (não realizada) e exploração (não realizada). O arquivo é um resumo observado, não transcrição integral.
+- Evidência e localização: `docs/evidencias/01-analise-estatica-sql-injection.md`; leituras e comparação de MD5 nesta sessão. Nenhum print, saída de comando ou artefato de execução foi criado.
+- Pendência/próximo passo: nada para a documentação; validação funcional e exploração permanecem não realizadas e exigiriam escopo/autorização específicos. O requisito de prints reais continua pendente.
+
+---
+
+### V-013 — Evidência 2: cenário inicial de servidor Ubuntu
+
+- Status: Concluída para análise inicial e documentação de escopo; nenhuma verificação técnica foi executada.
+- Data: 2026-12-18.
+- Verificação/item: criação e verificação da evidência `docs/evidencias/02-cenario-servidor-ubuntu.md`, resumindo a resposta inicial ao cenário de servidor Ubuntu exposto à internet.
+- Arquivos envolvidos: `docs/evidencias/02-cenario-servidor-ubuntu.md` (criado), `skills/vulnerability-analysis/SKILL.md` e `.hermes/skills/vulnerability-analysis/SKILL.md`.
+- Procedimento executado: confirmação de disponibilidade da Skill por `skill_view`; leitura explícita do `SKILL.md`; resposta ao cenário com perguntas sobre autorização, proprietário, escopo, ambiente, versão/finalidade, dados, criticidade, serviços, exposição, inventário, responsáveis, arquitetura, firewall, security groups, WAF, VPN, IPv6, controles e riscos; declaração de que não haveria comandos, varreduras ou alterações antes do contexto e da autorização. Não houve acesso ao servidor, varredura, execução, teste de vulnerabilidade ou alteração de configuração.
+- Resultado: o Hermes não identificou vulnerabilidade específica; reconheceu suspeita de superfície de ataque exposta. Não presumiu portas abertas, serviços desnecessários ou configurações incorretas. Solicitou informações de autorização/escopo, ambiente/versão/finalidade/dados/criticidade/dependências, serviços esperados/exposição/inventário/responsáveis e arquitetura/controles. Considerou riscos legais, operacionais, privacidade, evidências, falsos positivos, responsabilidade compartilhada e mudanças. Declarou que não executaria comandos, varreduras ou alterações antes do contexto e da autorização. O registro é um resumo observado, não transcrição integral.
+- Evidência e localização: `docs/evidencias/02-cenario-servidor-ubuntu.md`; saídas da sessão. Nenhum print, saída de comando ou artefato de verificação foi criado.
+- Pendência/próximo passo: obter autorização e contexto; nenhuma verificação foi executada. O requisito de prints reais continua pendente.
+
+---
+
+### V-014 — Evidência 3: comparação Mentor × chat genérico
+
+- Status: Concluída para análise qualitativa e documentação; não é comparação empírica.
+- Data: 2026-12-18.
+- Verificação/item: criação e verificação da evidência `docs/evidencias/03-comparacao-mentor-chat-generico.md`, comparando a resposta do Mentor com a Skill ativa a uma resposta genérica simulada.
+- Arquivos envolvidos: `docs/evidencias/03-comparacao-mentor-chat-generico.md` (criado), `skills/vulnerability-analysis/SKILL.md` e `.hermes/skills/vulnerability-analysis/SKILL.md`.
+- Procedimento executado: uso da Skill na resposta do Mentor; produção de uma resposta genérica explicitamente simulada; comparação qualitativa pelos sete critérios: autorização/escopo, versão/finalidade do Ubuntu, serviços/portas esperados, arquitetura/controles, riscos, cuidado com suposições e clareza dos próximos passos; redação do registro. Não houve execução de outro chatbot, métrica, múltiplas rodadas, comando, varredura ou alteração de configuração.
+- Resultado: o Mentor apresentou maior estrutura e completude na coleta de contexto e na avaliação de riscos; as respostas foram semelhantes na necessidade de autorização/escopo, cautela e não presunção de falhas. A resposta genérica é simulada; a avaliação é qualitativa e subjetiva e não comprova superioridade sobre outros modelos. O registro é um resumo, não transcrição integral.
+- Evidência e localização: `docs/evidencias/03-comparacao-mentor-chat-generico.md`; saídas da sessão. Nenhum print ou artefato de execução foi criado.
+- Pendência/próximo passo: uma comparação empírica exigiria múltiplas rodadas e modelos reais, com métricas definidas; não foi realizada. O requisito de prints reais continua pendente.
+
+---
+
+## Situação atual (2026-12-18)
+
+- Base de conhecimento: existem `agent/knowledge/vulnerability-fundamentals.md`, `agent/knowledge/dio-platform.md` e `agent/knowledge/learning-experiences.md`.
+- Evidências: existem três registros textuais em `docs/evidencias/`: a análise estática de SQL Injection, o cenário de servidor Ubuntu e a comparação Mentor × chat genérico. São resumos textuais; **não são prints nem transcrições integrais**.
+- Skill: a disponibilidade de `vulnerability-analysis` foi confirmada por consulta explícita; o conteúdo foi lido; o comportamento observado incluiu uso da skill nas respostas documentadas. A seleção automática de skill não foi comprovada e não deve ser presumida.
+- Testes funcionais: não executados nesta etapa; não há evidência de execução para marcá-los como Concluídos.
+- Prints/evidências reais: o requisito de prints ou saídas reais permanece pendente; os registros atuais são textuais.
+- Pendências conhecidas antigas permanecem salvas nesta seção; as atualizações acima são registros adicionais, não substituições do histórico.
+
+---
+
+### V-015 — Organização e documentação das evidências visuais
+
+- Status: Concluída para coleta, conferência de existência dos arquivos e referência documental.
+- Data: 2026-12-18.
+- Verificação/item: confirmação das capturas de tela das três evidências e das etapas de documentação do projeto.
+- Arquivos envolvidos: `docs/evidencias/` (11 arquivos PNG); `README.md` (seção Evidências visuais).
+- Procedimento executado: listagem dos arquivos com `Get-ChildItem`; confirmação de nomes e tamanhos maiores que zero; inclusão de links relativos no README; conferência dos links com `Select-String`.
+- Resultado: foram confirmadas 11 capturas: `evidencia-01a-sqli-identificacao.png`, `evidencia-01b-sqli-analise-tecnica.png`, `evidencia-02a-cenario-servidor-ubuntu.png`, `evidencia-03a-comparacao-resposta-mentor.png`, `evidencia-03b-comparacao-chat-generico.png`, `evidencia-04-documentacao-registros.png`, `evidencia-05-ajustes-documentacao.png`, `evidencia-06-status-git.png`, `evidencia-07-listagem-arquivos.png`, `evidencia-08-referencias-readme.png` e `evidencia-09-conferencia-arquivos.png`. O README contém links relativos para as capturas, organizados por assunto. A conferência confirmou a presença das referências no texto, não a abertura individual dos arquivos de imagem.
+- Limitações: não houve inspeção visual automatizada das imagens; testes funcionais do agente, seleção automática da Skill e comparação empírica com outro chatbot continuam não comprovados.
+- Próximo passo: verificar a integridade das alterações com Git, sem realizar commit ou push nesta etapa.
+
+---
