@@ -1,11 +1,10 @@
 """
-Exemplo educativo de SQL Injection (CWE-89).
+Exemplo educativo de prevenção contra SQL Injection (CWE-89).
 
-A consulta de login abaixo é intencionalmente vulnerável:
-os dados recebidos são concatenados diretamente ao comando SQL.
+A consulta de login utiliza parâmetros SQL para impedir
+que os dados recebidos sejam interpretados como comandos.
 
 Use somente em ambiente local de estudo, com dados fictícios.
-Não utilize este padrão em aplicações reais.
 """
 
 import sqlite3
@@ -40,21 +39,20 @@ def criar_banco():
 
 def realizar_login(conn, usuario, senha):
     """
-    Demonstra uma consulta vulnerável a SQL Injection.
+    Realiza login com consulta parametrizada.
 
-    VULNERABILIDADE:
-    A concatenação dos valores recebidos permite que entradas
-    sejam interpretadas como parte da instrução SQL.
+    PREVENÇÃO:
+    Os valores recebidos são enviados separadamente da instrução SQL.
+    Assim, entradas não são interpretadas como parte do comando.
     """
     cursor = conn.cursor()
 
-    # EXEMPLO INTENCIONALMENTE VULNERÁVEL:
     query = (
         "SELECT id, nome FROM usuarios "
-        f"WHERE nome = '{usuario}' AND senha = '{senha}'"
+        "WHERE nome = ? AND senha = ?"
     )
 
-    cursor.execute(query)
+    cursor.execute(query, (usuario, senha))
     resultado = cursor.fetchone()
 
     if resultado:
@@ -66,9 +64,9 @@ def realizar_login(conn, usuario, senha):
 def main():
     conn = criar_banco()
 
-    print("=== Laboratório educativo: SQL Injection ===")
+    print("=== Laboratório educativo: prevenção de SQL Injection ===")
     print("Usuários fictícios disponíveis para estudo.")
-    print("Este exemplo contém uma consulta SQL intencionalmente vulnerável.\n")
+    print("Este exemplo utiliza consultas SQL parametrizadas.\n")
 
     usuario = input("Usuário: ")
     senha = input("Senha: ")

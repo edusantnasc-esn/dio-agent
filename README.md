@@ -58,6 +58,7 @@ O projeto possui uma base de conhecimento organizada por assunto:
 
 - `docs/glossary.md`: glossário de termos utilizados no projeto.
 - `docs/youcom-mcp.md`: guia para conectar o You.com via MCP e utilizar a skill `web-search`.
+
 ## 💬 Exemplos de utilização
 
 **Aprendizado:**
@@ -71,6 +72,29 @@ Quero analisar uma vulnerabilidade. Explique os produtos afetados, o impacto e a
 **Laboratório:**
 
 Oriente uma análise de vulnerabilidades em um laboratório controlado, passo a passo.
+
+## 🔒 SQL Injection (CWE-89)
+
+O projeto inclui um laboratório educativo de SQL Injection (CWE-89), usando SQLite em memória e usuários fictícios.
+
+A versão corrigida de `app.py` utiliza consulta parametrizada:
+
+```python
+query = (
+    "SELECT id, nome FROM usuarios "
+    "WHERE nome = ? AND senha = ?"
+)
+
+cursor.execute(query, (usuario, senha))
+```
+
+Assim, os valores recebidos são tratados como dados, não como parte do comando SQL.
+
+A versão vulnerável original foi preservada em `app-vulneravel-backup.py`. Esse arquivo é intencionalmente vulnerável e existe apenas para fins didáticos, como referência do exemplo; não deve ser executado ou usado em produção.
+
+A análise completa, com identificação, correção, testes descritos e conclusão, está em [docs/analise-correcao-sql-injection.md](docs/analise-correcao-sql-injection.md).
+
+> O relatório descreve testes realizados localmente com dados fictícios. A validação é limitada aos cenários descritos e não representa uma auditoria completa de segurança. Não há artefato de saída de teste versionado neste repositório.
 
 ## 🛠️ Tecnologias
 
@@ -106,6 +130,7 @@ As análises devem utilizar fontes confiáveis e evidências verificáveis. Hip�
 
 - Ampliar a base de conhecimento, conforme necessidade.
 - Realizar testes práticos em laboratório próprio ou autorizado.
+
 ## 🙏 Créditos
 
 Adaptação educacional baseada no [DIO Agent](https://github.com/digitalinnovationone/dio-agent), da Digital Innovation One.
